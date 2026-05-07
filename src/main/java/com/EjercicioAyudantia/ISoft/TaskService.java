@@ -31,4 +31,16 @@ public class TaskService {
         }
         return source.toLowerCase().contains(target.toLowerCase());
     }
+
+    public Task completeTask(Long id) {
+        synchronized (tasks) {
+            for (Task task : tasks) {
+                if (task.getId().equals(id)) {
+                    task.setCompletada(true);
+                    return task;
+                }
+            }
+        }
+        return null;
+    }
 }
